@@ -139,7 +139,6 @@ const MedicineEntry = ({ language }) => {
   };
 
   const selectedMedicine = medicines.find(med => med.id === parseInt(formData.medicineId));
-  const selectedAnimal = animals.find(animal => animal.id === parseInt(formData.animalType));
 
   return (
     <div className="min-h-screen px-4 py-6">

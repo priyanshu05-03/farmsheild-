@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, BarChart3, TrendingUp, TrendingDown, Calendar, Activity, AlertCircle } from 'lucide-react';
+import { ArrowLeft, BarChart3 } from 'lucide-react';
 import { sampleMedicineRecords, getMedicineById, getAnimalById } from '../data/medicineData';
 
 const MedicineAnalytics = ({ language }) => {
@@ -88,7 +88,6 @@ const MedicineAnalytics = ({ language }) => {
 
   const getFilteredRecords = () => {
     const now = new Date();
-    const today = now.toISOString().split('T')[0];
     
     let startDate;
     switch (timeRange) {
@@ -205,7 +204,7 @@ const MedicineAnalytics = ({ language }) => {
       if (!record.isSafe) {
         const medicine = getMedicineById(record.medicineId, language);
         if (medicine) {
-          const [min, max] = medicine.safeDosage.split('-').map(d => parseFloat(d.replace('mg/kg', '')));
+          const [, max] = medicine.safeDosage.split('-').map(d => parseFloat(d.replace('mg/kg', '')));
           const safeMax = max * record.weight;
           const ratio = record.dosage / safeMax;
           

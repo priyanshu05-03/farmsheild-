@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, AlertTriangle, CheckCircle, Clock, Calendar, TrendingUp, TrendingDown } from 'lucide-react';
+import { ArrowLeft, AlertTriangle, CheckCircle, Calendar } from 'lucide-react';
 import { sampleMedicineRecords, getMedicineById, getAnimalById } from '../data/medicineData';
 
 const MedicineReports = ({ language }) => {
@@ -32,8 +32,8 @@ const MedicineReports = ({ language }) => {
       safe: "Safe",
       unsafe: "Unsafe",
       totalRecords: "Total Records",
-      safeRecords: "Safe Records",
-      unsafeRecords: "Unsafe Records",
+      safeRecordsCount: "Safe Records",
+      unsafeRecordsCount: "Unsafe Records",
       safetyRate: "Safety Rate",
       recentAlerts: "Recent Alerts",
       noAlerts: "No safety alerts",
@@ -64,8 +64,8 @@ const MedicineReports = ({ language }) => {
       safe: "सुरक्षित",
       unsafe: "असुरक्षित",
       totalRecords: "कुल रिकॉर्ड",
-      safeRecords: "सुरक्षित रिकॉर्ड",
-      unsafeRecords: "असुरक्षित रिकॉर्ड",
+      safeRecordsCount: "सुरक्षित रिकॉर्ड",
+      unsafeRecordsCount: "असुरक्षित रिकॉर्ड",
       safetyRate: "सुरक्षा दर",
       recentAlerts: "हाल के अलर्ट",
       noAlerts: "कोई सुरक्षा अलर्ट नहीं",
@@ -135,8 +135,7 @@ const MedicineReports = ({ language }) => {
     
     if (!medicine) return 'low';
     
-    const [min, max] = medicine.safeDosage.split('-').map(d => parseFloat(d.replace('mg/kg', '')));
-    const safeMin = min * weight;
+    const [, max] = medicine.safeDosage.split('-').map(d => parseFloat(d.replace('mg/kg', '')));
     const safeMax = max * weight;
     
     if (dosage > safeMax * 1.5) return 'high';
@@ -210,11 +209,11 @@ const MedicineReports = ({ language }) => {
           </div>
           <div className="card text-center">
             <div className="text-2xl font-bold text-green-600 mb-1">{stats.safe}</div>
-            <div className="text-sm text-gray-600">{t.safeRecords}</div>
+            <div className="text-sm text-gray-600">{t.safeRecordsCount}</div>
           </div>
           <div className="card text-center">
             <div className="text-2xl font-bold text-red-600 mb-1">{stats.unsafe}</div>
-            <div className="text-sm text-gray-600">{t.unsafeRecords}</div>
+            <div className="text-sm text-gray-600">{t.unsafeRecordsCount}</div>
           </div>
           <div className="card text-center">
             <div className="text-2xl font-bold text-blue-600 mb-1">{stats.safetyRate}%</div>
